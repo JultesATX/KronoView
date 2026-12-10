@@ -1,0 +1,1023 @@
+﻿/* =========================================================
+   KRONOVIEW · watch-face.css
+   ========================================================= */
+.face-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 6;
+}
+
+.face-center-wrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  gap: 14px;
+}
+
+.face-stage {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.clock-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 0.84;
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums;
+}
+
+.clock-hour {
+  font-size: clamp(7.2rem, 21vh, 14rem);
+  color: rgba(255, 255, 255, 0.95);
+  text-shadow: 0 18px 44px rgba(0, 0, 0, 0.28);
+}
+
+.clock-minutes {
+  font-size: clamp(7.2rem, 21vh, 14rem);
+  color: rgba(255, 255, 255, 0.56);
+  text-shadow: 0 18px 44px rgba(0, 0, 0, 0.24);
+}
+
+.clock-full-glass {
+  font-size: clamp(6.6rem, 24vh, 15.5rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+  font-variant-numeric: tabular-nums;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.44) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 16px 36px rgba(0, 0, 0, 0.28));
+}
+
+.iphone-alarm-pill {
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--lg-blur)) saturate(160%);
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(160%);
+  color: var(--text-primary);
+  padding: 7px 16px;
+  border-radius: 999px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+}
+
+.big-analog-clock {
+  position: relative;
+  width: min(330px, 60vh);
+  height: min(330px, 60vh);
+  border-radius: 50%;
+  background: var(--glass-bg);
+  border: 1.5px solid rgba(255, 255, 255, 0.42);
+  backdrop-filter: blur(var(--lg-blur)) saturate(165%);
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(165%);
+  box-shadow: 0 26px 64px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+.analog-ticks {
+  position: absolute;
+  inset: 0;
+}
+
+.analog-tick {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  width: 2px;
+  height: 8px;
+  margin-left: -1px;
+  background: rgba(255, 255, 255, 0.38);
+  transform-origin: 50% calc(min(330px, 60vh) / 2 - 8px);
+}
+
+.analog-tick.is-major {
+  width: 3px;
+  height: 15px;
+  background: rgba(255, 255, 255, 0.92);
+}
+
+.hand {
+  position: absolute;
+  left: 50%;
+  bottom: 50%;
+  transform-origin: 50% 100%;
+  border-radius: 999px;
+}
+
+.big-analog-clock .hand-hour {
+  width: 7px;
+  height: 27%;
+  margin-left: -3.5px;
+  background: #ffffff;
+}
+
+.big-analog-clock .hand-min {
+  width: 4.5px;
+  height: 39%;
+  margin-left: -2.25px;
+  background: rgba(255, 255, 255, 0.94);
+}
+
+.big-analog-clock .hand-sec {
+  width: 2px;
+  height: 43%;
+  margin-left: -1px;
+  background: #fb923c;
+}
+
+.analog-dot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 13px;
+  height: 13px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: #fb923c;
+  border: 2px solid #ffffff;
+}
+
+/* =========================================================
+   CARÁTULA DE CLIMA ESTILO HOMEVIEW
+   ========================================================= */
+.face-weather-hero {
+  width: 100%;
+  max-width: 780px;
+  height: 100%;
+  padding: 8px 10px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: stretch;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.24);
+}
+
+.wf-top-row {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.wf-cond-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.wf-loc {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.wf-cond {
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.wf-hl {
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.92);
+  font-variant-numeric: tabular-nums;
+}
+
+.wf-clock {
+  font-size: 2.35rem;
+  font-weight: 600;
+  line-height: 1;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+}
+
+.wf-giant-temp {
+  font-size: clamp(7.2rem, 26vh, 13.5rem);
+  font-weight: 300;
+  line-height: 0.92;
+  letter-spacing: -0.05em;
+  color: rgba(255, 255, 255, 0.96);
+  align-self: flex-start;
+  margin: auto 0;
+}
+
+.wf-hourly-row,
+.wf-bottom-metrics {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  text-align: center;
+  padding-top: 6px;
+}
+
+.wf-hour-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.wf-hour-slot small,
+.wf-bottom-metrics small {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.wf-hour-slot .wf-hour-ico {
+  font-size: 1.85rem;
+  line-height: 1;
+}
+
+.wf-hour-slot strong,
+.wf-bottom-metrics strong {
+  font-size: 1.35rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: #ffffff;
+}
+
+/* =========================================================
+   SELECTOR Y EDICIÓN DE CARÁTULAS
+   ========================================================= */
+.view-face.is-watch-selecting {
+  justify-content: center;
+  padding: 20px 0 36px;
+}
+
+.view-face.is-watch-selecting .face-topbar,
+.view-face.is-watch-selecting #face-center-wrapper {
+  display: none !important;
+}
+
+body.is-watch-selecting .home-handle,
+body.is-watch-selecting .cc-handle {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+.watch-switcher-stage {
+  display: none;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  z-index: 12;
+}
+
+.view-face.is-watch-selecting .watch-switcher-stage {
+  display: flex;
+  animation: watchPopIn 0.26s var(--ease-spring) both;
+}
+
+@keyframes watchPopIn {
+  from {
+    opacity: 0;
+    transform: scale3d(0.94, 0.94, 1);
+  }
+  to {
+    opacity: 1;
+    transform: scale3d(1, 1, 1);
+  }
+}
+
+.watch-face-title {
+  font-size: 1.08rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: #ffffff;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
+  min-height: 24px;
+}
+
+.watch-carousel {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  padding: 12px calc(50vw - min(175px, 34vw));
+  touch-action: pan-x;
+}
+
+.watch-carousel::-webkit-scrollbar {
+  display: none;
+}
+
+.watch-card {
+  position: relative;
+  flex: 0 0 min(350px, 68vw);
+  height: min(370px, 64vh);
+  border-radius: 44px;
+  padding: 12px;
+  background: rgba(14, 16, 22, 0.86);
+  border: 2.5px solid rgba(255, 255, 255, 0.26);
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.5);
+  scroll-snap-align: center;
+  display: flex;
+  align-items: stretch;
+  justify-content: stretch;
+  cursor: pointer;
+  transform: scale3d(0.88, 0.88, 1);
+  opacity: 0.68;
+  will-change: transform, opacity;
+  transition: transform 0.26s var(--ease-spring), opacity 0.22s ease, border-color 0.22s ease;
+}
+
+.watch-card.is-centered {
+  transform: scale3d(1, 1, 1);
+  opacity: 1;
+  border-color: rgba(255, 255, 255, 0.88);
+}
+
+.watch-card.is-editing-ring {
+  border-color: var(--card-accent, rgba(255, 255, 255, 0.9));
+  box-shadow: 0 0 0 3px var(--card-accent, rgba(255, 255, 255, 0.35)), 0 22px 54px rgba(0, 0, 0, 0.5);
+}
+
+.watch-delete-face-btn {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  z-index: 5;
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  border-radius: 50%;
+  background: rgba(255, 69, 58, 0.94);
+  color: #ffffff;
+  cursor: pointer;
+  box-shadow: 0 5px 16px rgba(0, 0, 0, 0.35);
+}
+
+.watch-delete-face-btn svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+.watch-delete-face-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.watch-card-category {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.34);
+  color: rgba(255, 255, 255, 0.92);
+  z-index: 2;
+}
+
+.watch-reorder-controls {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+  z-index: 4;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.watch-card.is-centered .watch-reorder-controls {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.watch-reorder-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(15, 20, 32, 0.72);
+  color: #ffffff;
+  font-size: 0.78rem;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.watch-card-screen {
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  border-radius: 34px;
+  overflow: hidden;
+  position: relative;
+  background-color: #0b101b;
+  background-size: cover;
+  background-position: center center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+}
+
+.watch-preview-glass {
+  font-size: clamp(3.6rem, 9vh, 4.8rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0.52) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.35));
+}
+
+.watch-preview-stacked {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 0.86;
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  font-size: clamp(3.3rem, 8.5vh, 4.4rem);
+}
+
+.watch-preview-stacked .wps-h {
+  color: rgba(255, 255, 255, 0.96);
+}
+
+.watch-preview-stacked .wps-m {
+  color: rgba(255, 255, 255, 0.56);
+}
+
+.watch-preview-analog {
+  position: relative;
+  width: 132px;
+  height: 132px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  border: 2px solid rgba(255, 255, 255, 0.75);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+}
+
+.watch-preview-analog .wpa-ring {
+  position: absolute;
+  inset: 8px;
+  border-radius: 50%;
+  border: 1px dashed rgba(255, 255, 255, 0.45);
+}
+
+.watch-preview-analog .wpa-hand {
+  position: absolute;
+  left: 50%;
+  bottom: 50%;
+  transform-origin: 50% 100%;
+  border-radius: 999px;
+}
+
+.watch-preview-analog .wpa-h {
+  width: 4px;
+  height: 28%;
+  margin-left: -2px;
+  background: #ffffff;
+}
+
+.watch-preview-analog .wpa-m {
+  width: 3px;
+  height: 40%;
+  margin-left: -1.5px;
+  background: rgba(255, 255, 255, 0.92);
+}
+
+.watch-preview-analog .wpa-dot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 9px;
+  height: 9px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: #fb923c;
+  border: 1.5px solid #ffffff;
+}
+
+.watch-preview-weather {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+}
+
+.watch-preview-weather .wpw-temp {
+  font-size: clamp(3.6rem, 9vh, 4.6rem);
+  font-weight: 300;
+  line-height: 1;
+}
+
+.watch-preview-weather .wpw-sub {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  opacity: 0.9;
+}
+
+.watch-card-new {
+  background: rgba(20, 24, 34, 0.72);
+  border-style: dashed;
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+.watch-card-new-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.watch-plus-circle {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  font-weight: 300;
+  line-height: 1;
+}
+
+.watch-switcher-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.watch-switcher-actions.is-hidden-edit {
+  visibility: hidden;
+}
+
+.watch-edit-pill {
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  background: rgba(58, 58, 60, 0.85);
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 10px 26px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.watch-add-floating-btn {
+  position: fixed;
+  right: 28px;
+  bottom: 28px;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(58, 58, 60, 0.9);
+  color: #ffffff;
+  font-size: 1.8rem;
+  font-weight: 300;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  z-index: 30;
+  transition: transform 0.2s var(--ease-spring), background 0.2s ease;
+}
+
+.watch-add-floating-btn:hover {
+  transform: scale(1.06);
+  background: rgba(80, 80, 84, 0.95);
+}
+
+.watch-edit-drawer {
+  width: min(440px, 92vw);
+  padding: 12px 14px;
+  border-radius: 26px;
+  background: rgba(18, 20, 28, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.watch-edit-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  padding: 4px;
+  border-radius: 999px;
+}
+
+.watch-tab-btn {
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  padding: 7px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.watch-tab-btn.is-active {
+  background: #ffffff;
+  color: #090d16;
+}
+
+.watch-edit-panel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.watch-code-wp-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.watch-wp-swatch {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  background-size: cover;
+  background-position: center;
+  cursor: pointer;
+  transition: transform 0.18s var(--ease-spring), border-color 0.18s ease;
+}
+
+.watch-wp-swatch.is-selected {
+  border-color: #ffffff;
+  transform: scale(1.12);
+}
+
+.watch-color-swatches {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.watch-color-dot {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2.5px solid rgba(255, 255, 255, 0.35);
+  cursor: pointer;
+  transition: transform 0.18s var(--ease-spring), border-color 0.18s ease;
+}
+
+.watch-color-dot.is-selected {
+  border-color: #ffffff;
+  transform: scale(1.16);
+}
+
+.face-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.face-template-card {
+  border: 1px solid var(--glass-border);
+  border-radius: 18px;
+  padding: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-primary);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.face-tpl-preview {
+  width: 100%;
+  height: 54px;
+  border-radius: 12px;
+  display: block;
+}
+
+.face-template-card strong {
+  font-size: 0.86rem;
+}
+
+.face-template-card small {
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.editor-wp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.editor-wp-thumb {
+  height: 64px;
+  border-radius: 14px;
+  background-size: cover;
+  background-position: center;
+  border: 2px solid transparent;
+  cursor: pointer;
+}
+
+.editor-wp-thumb.is-selected {
+  border-color: #38bdf8;
+  transform: scale(1.03);
+}
+
+.crop-stage-wrap {
+  flex: 1;
+  max-width: 680px;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+}
+
+.crop-frame {
+  width: min(320px, 78vw);
+  height: min(320px, 78vw);
+  border-radius: 44px;
+  overflow: hidden;
+  border: 2px solid var(--glass-border);
+  background: #05070d;
+  position: relative;
+}
+
+.crop-preview-box {
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  transform-origin: center center;
+}
+
+.crop-controls-card {
+  width: 100%;
+  padding: 16px 18px;
+  border-radius: 24px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.crop-control-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+/* =========================================================
+   CARÁTULA CLIMA + CANVAS NOCTURNO + ÍCONOS CRYSTAL GLASS
+   (Agregar al final de css/watch-face.css)
+   ========================================================= */
+
+.face-weather-hero {
+  width: min(86vw, 680px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(8px, 1.8vh, 18px);
+  color: #ffffff;
+  text-shadow: 0 4px 22px rgba(0, 0, 0, 0.28);
+}
+
+.wf-top-row {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 0 8px;
+}
+
+.wf-cond {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: clamp(1.35rem, 2.6vw, 2rem);
+  font-weight: 600;
+}
+
+.wf-cond-ico .lg-wx-svg {
+  width: 34px;
+  height: 34px;
+}
+
+.wf-hl {
+  margin-top: 2px;
+  font-size: clamp(1.1rem, 2vw, 1.55rem);
+  font-weight: 500;
+  opacity: 0.92;
+}
+
+.wf-clock {
+  font-size: clamp(2.1rem, 4.2vw, 3.3rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.wf-giant-temp {
+  font-size: clamp(6.8rem, 19vw, 12.5rem);
+  font-weight: 500;
+  line-height: 0.92;
+  letter-spacing: -0.05em;
+  margin: 4px 0 10px;
+}
+
+.wf-hourly-row {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  padding-top: 6px;
+}
+
+.wf-hour-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.wf-hour-slot small {
+  font-size: clamp(1.05rem, 1.9vw, 1.45rem);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  opacity: 0.92;
+}
+
+.wf-hour-ico {
+  width: 54px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+}
+
+.wf-hour-ico .lg-wx-svg {
+  width: 52px;
+  height: 52px;
+}
+
+.lg-wx-svg {
+  display: block;
+  filter:
+    drop-shadow(0 8px 16px rgba(0, 0, 0, 0.28))
+    drop-shadow(0 1px 0 rgba(255, 255, 255, 0.6));
+}
+
+.wf-hour-slot strong {
+  font-size: clamp(1.3rem, 2.3vw, 1.75rem);
+  font-weight: 600;
+}
+
+/* =========================================================
+   FACE WEATHER CANVAS & MODAL BACKGROUND (Bug 1 fixes)
+   ========================================================= */
+
+#face-weather-canvas {
+  display: block;
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.face-weather-hero > :not(#face-weather-canvas) {
+  position: relative;
+  z-index: 1;
+}
+
+@media (min-width: 900px) {
+  .face-weather-hero {
+    width: 100%;
+    max-width: none;
+    padding: clamp(10px, 2.4vh, 22px) clamp(20px, 3.6vw, 64px) clamp(24px, 4vh, 38px);
+    align-items: stretch;
+    justify-content: space-between;
+    gap: clamp(8px, 1.4vh, 16px);
+  }
+
+  .wf-top-row {
+    flex: 0 0 auto;
+    padding: 0;
+  }
+
+  .wf-cond {
+    font-size: clamp(1.75rem, 2.7vw, 2.3rem);
+    gap: 12px;
+  }
+
+  .wf-cond-ico .lg-wx-svg {
+    width: 40px;
+    height: 40px;
+  }
+
+  .wf-hl {
+    font-size: clamp(1.2rem, 2vw, 1.65rem);
+  }
+
+  .wf-clock {
+    font-size: clamp(3rem, 5vw, 4rem);
+  }
+
+  .wf-giant-temp {
+    align-self: flex-start;
+    flex: 0 0 auto;
+    margin: 0;
+    font-size: clamp(9rem, min(24vw, 40vh), 20rem);
+  }
+
+  .wf-hourly-row {
+    flex: 0 0 auto;
+    gap: clamp(18px, 2.4vw, 32px);
+    padding-top: 0;
+  }
+
+  .wf-hour-slot {
+    gap: clamp(10px, 1.2vw, 16px);
+  }
+
+  .wf-hour-slot small {
+    font-size: clamp(1.2rem, 2.2vw, 1.8rem);
+  }
+
+  .wf-hour-ico,
+  .wf-hour-ico .lg-wx-svg {
+    width: clamp(58px, 6vw, 72px);
+    height: clamp(58px, 6vw, 72px);
+  }
+
+  .wf-hour-slot strong {
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+  }
+}

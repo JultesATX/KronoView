@@ -1,0 +1,23 @@
+{
+  "name": "KronoView",
+  "short_name": "KronoView",
+  "description": "PWA con reloj, clima, calendario, recordatorios y superficies Crystal Glass.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1024 1024'%3E%3Crect width='1024' height='1024' fill='%230f172a' rx='220'/%3E%3Ctext x='512' y='640' font-family='system-ui, sans-serif' font-size='560' fill='%23ffffff' text-anchor='middle' dominant-baseline='middle' font-weight='900'%3EKV%3C/text%3E%3C/svg%3E",
+      "sizes": "1024x1024",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' fill='%230f172a' rx='110'/%3E%3Ctext x='256' y='320' font-family='system-ui, sans-serif' font-size='280' fill='%23ffffff' text-anchor='middle' dominant-baseline='middle' font-weight='900'%3EKV%3C/text%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml"
+    }
+  ]
+}

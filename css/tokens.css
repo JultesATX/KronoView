@@ -1,0 +1,113 @@
+﻿/* =========================================================
+   KRONOVIEW · tokens.css
+   ========================================================= */
+:root {
+  --lg-alpha: 0.26;
+  --lg-alpha-strong: 0.38;
+  --lg-blur: 18px;
+  --lg-border-alpha: 0.16;
+  --lg-border-alpha-soft: 0.06;
+  --lg-bg-light: rgba(242, 242, 247, var(--lg-alpha));
+  --lg-bg-dark: rgba(24, 30, 44, var(--lg-alpha));
+  --lg-bg-light-strong: rgba(242, 242, 247, var(--lg-alpha-strong));
+  --lg-bg-dark-strong: rgba(24, 30, 44, var(--lg-alpha-strong));
+  --lg-tint-bg: var(--lg-bg-dark);
+  --lg-tint-strong: var(--lg-bg-dark-strong);
+  --lg-refract-opacity: 0.62;
+  --glass-bg: var(--lg-bg-dark);
+  --glass-bg-strong: var(--lg-bg-dark-strong);
+  --glass-bg-soft: rgba(255, 255, 255, var(--lg-alpha));
+  --glass-border: rgba(255, 255, 255, var(--lg-border-alpha));
+  --glass-shadow: 0 18px 46px rgba(0, 0, 0, 0.28);
+  --text-primary: #ffffff;
+  --text-secondary: rgba(255, 255, 255, 0.82);
+  --text-muted: rgba(255, 255, 255, 0.58);
+  --accent-blue: #38bdf8;
+  --accent-orange: #fb923c;
+  --radius-xl: 32px;
+  --radius-lg: 24px;
+  --ease-spring: cubic-bezier(0.22, 1.08, 0.36, 1);
+  --ease-smooth: cubic-bezier(0.25, 0.9, 0.35, 1);
+}
+
+body.theme-light {
+  --lg-tint-bg: var(--lg-bg-light);
+  --lg-tint-strong: var(--lg-bg-light-strong);
+  --glass-bg: var(--lg-bg-light);
+  --glass-bg-strong: var(--lg-bg-light-strong);
+  --glass-bg-soft: rgba(15, 23, 42, var(--lg-alpha));
+  --glass-border: rgba(15, 23, 42, var(--lg-border-alpha));
+  --text-primary: #0f172a;
+  --text-secondary: rgba(15, 23, 42, 0.82);
+  --text-muted: rgba(15, 23, 42, 0.58);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+  color: var(--text-primary);
+  background: #070b14;
+  -webkit-font-smoothing: antialiased;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* =========================================================
+   CAPAS DE FONDO Y BRILLO
+   ========================================================= */
+.bg-layer,
+.bg-scrim,
+.brightness-overlay,
+.night-tint-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+.bg-layer {
+  z-index: 0;
+  background-color: #090e1a;
+  background-image: url("../images/walpaper_0.png");
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  transform: translate3d(0, 0, 0);
+  transition: background-image 0.5s ease;
+}
+
+.bg-scrim {
+  z-index: 1;
+  background: rgba(5, 8, 16, 0.15);
+  transition: background 0.25s ease;
+}
+
+.brightness-overlay {
+  z-index: 50;
+  background: #000000;
+  opacity: 0.08;
+  transition: opacity 0.2s ease;
+}
+
+.night-tint-overlay {
+  z-index: 49;
+  background: rgba(255, 145, 45, 0.2);
+  mix-blend-mode: multiply;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+body.night-mode .night-tint-overlay {
+  opacity: 1;
+}

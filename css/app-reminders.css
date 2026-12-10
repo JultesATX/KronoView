@@ -1,0 +1,454 @@
+﻿/* =========================================================
+   KRONOVIEW · app-reminders.css (Recordatorios y Ajustes)
+   ========================================================= */
+.reminders-app-view {
+  --reminders-app-background: #f2f2f7;
+  padding: 18px 26px 20px;
+  gap: 10px;
+  background: var(--reminders-app-background);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: none;
+}
+
+body.theme-dark .reminders-app-view {
+  --reminders-app-background: #000000;
+  background: #000000;
+}
+
+body.theme-light .reminders-app-view {
+  background: #f2f2f7;
+}
+
+.reminders-app-view *,
+.reminders-app-view *::before,
+.reminders-app-view *::after {
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+
+.rem-app-topbar {
+  max-width: 820px;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.rem-topbar-left,
+.rem-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.rem-sync-pill {
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  color: var(--text-secondary);
+}
+
+.rem-sync-pill[data-state="synced"] {
+  color: #16a34a;
+  border-color: rgba(22, 163, 74, 0.35);
+}
+
+body.theme-dark .rem-sync-pill[data-state="synced"] {
+  color: #30d158;
+  border-color: rgba(48, 209, 88, 0.4);
+}
+
+.rem-sync-pill[data-state="error"] {
+  color: #dc2626;
+  border-color: rgba(220, 38, 38, 0.35);
+}
+
+.rem-plus-btn {
+  font-size: 1.35rem;
+  color: #007aff;
+}
+
+.rem-app-scroll {
+  flex: 1;
+  max-width: 820px;
+  width: 100%;
+  margin: 0 auto;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-bottom: 16px;
+}
+
+.rem-hero-title {
+  font-size: clamp(2rem, 4.4vw, 2.75rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+.rem-compose-card {
+  padding: 14px 16px;
+  border-radius: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.rem-compose-card input[type="text"] {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 14px;
+  font-size: 0.96rem;
+}
+
+.rem-compose-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.rem-compose-row input,
+.rem-compose-row select {
+  padding: 9px 12px;
+  border-radius: 14px;
+  font-size: 0.86rem;
+}
+
+.rem-smart-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.rem-smart-card {
+  border: none;
+  border-radius: 24px;
+  padding: 16px 18px;
+  color: #ffffff;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+  transition: transform 0.2s var(--ease-spring), filter 0.2s ease;
+}
+
+.rem-smart-card:hover {
+  transform: translate3d(0, -2px, 0);
+  filter: brightness(1.04);
+}
+
+.rem-smart-card.is-red {
+  background: linear-gradient(135deg, #fb7185 0%, #ef4444 100%);
+}
+
+.rem-smart-card.is-green {
+  background: linear-gradient(135deg, #4ade80 0%, #22c55e 100%);
+}
+
+.rem-smart-card.is-purple {
+  background: linear-gradient(135deg, #c084fc 0%, #a855f7 100%);
+}
+
+.rem-smart-card.is-blue {
+  background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%);
+}
+
+.rem-smart-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.rem-smart-ico {
+  font-size: 1.55rem;
+}
+
+.rem-smart-num {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.rem-smart-label {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.rem-section-block {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.rem-projects-group {
+  border-radius: 22px;
+  overflow: hidden;
+}
+
+.rem-list-row {
+  width: 100%;
+  padding: 13px 16px;
+  border: none;
+  background: transparent;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.98rem;
+  cursor: pointer;
+  transition: background 0.18s ease;
+}
+
+.rem-list-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.rem-list-badge {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 0.95rem;
+  color: #ffffff;
+}
+
+.rem-list-name {
+  font-weight: 600;
+}
+
+.rem-list-count {
+  font-weight: 600;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.rem-add-list-btn {
+  align-self: flex-start;
+  border: none;
+  background: transparent;
+  color: #007aff;
+  font-size: 0.96rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 6px;
+  cursor: pointer;
+}
+
+body.theme-dark .rem-add-list-btn {
+  color: #38bdf8;
+}
+
+.rem-empty-hint {
+  padding: 14px 16px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.rem-active-title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.rem-tasks-list,
+.full-reminders-list,
+.settings-list {
+  max-width: 760px;
+  width: 100%;
+  margin: 0 auto;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+}
+
+.rem-task-row {
+  padding: 14px 16px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.rem-check-circle {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: transparent;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: transform 0.18s var(--ease-spring), background 0.18s ease;
+}
+
+.rem-check-circle.is-p3 {
+  border-color: #ff9f0a;
+}
+
+.rem-check-circle.is-p4 {
+  border-color: #ff453a;
+}
+
+.rem-check-circle:hover {
+  transform: scale(1.08);
+  background: rgba(0, 122, 255, 0.14);
+}
+
+.rem-task-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  cursor: pointer;
+}
+
+.rem-task-title {
+  font-size: 0.98rem;
+  font-weight: 600;
+}
+
+.rem-task-desc {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+}
+
+.rem-task-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.rem-task-tag {
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  color: var(--text-secondary);
+}
+
+.rem-task-tag.is-due {
+  color: #ea580c;
+}
+
+.rem-task-tag.is-prio {
+  color: #dc2626;
+}
+
+.rem-task-del {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.rem-task-empty {
+  padding: 16px 18px;
+  border-radius: 20px;
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+}
+
+body.theme-dark .reminders-app-view .rem-projects-group,
+body.theme-dark .reminders-app-view .rem-task-row,
+body.theme-dark .reminders-app-view .rem-task-empty,
+body.theme-dark .reminders-app-view .rem-compose-card,
+body.theme-dark .reminders-app-view .glass-circle-btn,
+body.theme-dark .reminders-app-view .rem-sync-pill {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+}
+
+body.theme-dark .reminders-app-view .rem-list-row {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+body.theme-dark .reminders-app-view .rem-list-row:last-child {
+  border-bottom: none;
+}
+
+body.theme-dark .reminders-app-view .rem-list-row:hover,
+body.theme-dark .reminders-app-view .rem-list-row.is-active {
+  background: var(--glass-bg-strong);
+}
+
+body.theme-dark .reminders-app-view .rem-check-circle {
+  border: 2px solid rgba(255, 255, 255, 0.45);
+}
+
+body.theme-dark .reminders-app-view .rem-task-tag {
+  background: var(--glass-bg-strong);
+}
+
+body.theme-dark .reminders-app-view .rem-compose-card input[type="text"],
+body.theme-dark .reminders-app-view .rem-compose-row input,
+body.theme-dark .reminders-app-view .rem-compose-row select {
+  background: var(--glass-bg-strong);
+  border: 1px solid var(--glass-border);
+}
+
+body.theme-light .reminders-app-view .rem-projects-group,
+body.theme-light .reminders-app-view .rem-task-row,
+body.theme-light .reminders-app-view .rem-task-empty,
+body.theme-light .reminders-app-view .rem-compose-card,
+body.theme-light .reminders-app-view .glass-circle-btn,
+body.theme-light .reminders-app-view .rem-sync-pill {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+}
+
+body.theme-light .reminders-app-view .rem-list-row {
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+body.theme-light .reminders-app-view .rem-list-row:last-child {
+  border-bottom: none;
+}
+
+body.theme-light .reminders-app-view .rem-list-row:hover,
+body.theme-light .reminders-app-view .rem-list-row.is-active {
+  background: var(--glass-bg-strong);
+}
+
+body.theme-light .reminders-app-view .rem-check-circle {
+  border: 2px solid rgba(15, 23, 42, 0.32);
+}
+
+body.theme-light .reminders-app-view .rem-task-tag {
+  background: var(--glass-bg-strong);
+}
+
+body.theme-light .reminders-app-view .rem-compose-card input[type="text"],
+body.theme-light .reminders-app-view .rem-compose-row input,
+body.theme-light .reminders-app-view .rem-compose-row select {
+  background: var(--glass-bg-soft);
+  border: 1px solid var(--glass-border);
+}
+
+.reminder-item {
+  padding: 14px 18px;
+  border-radius: 20px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}

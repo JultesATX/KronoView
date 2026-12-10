@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>KronoView</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="theme-dark">
+  <div id="bg-layer" class="bg-layer"></div>
+  <div id="bg-scrim" class="bg-scrim"></div>
+  <div id="brightness-overlay" class="brightness-overlay"></div>
+  <div id="night-tint-overlay" class="night-tint-overlay"></div>
+
+  <main id="app-shell" class="app-shell">
+    <!-- Barra superior: desliza hacia abajo para Centro de Control -->
+    <button id="cc-handle" class="cc-handle" aria-label="Abrir Centro de Control" title="Centro de Control">
+      <span></span>
+    </button>
+
+    <!-- PANTALLA PRINCIPAL: CARÁTULA ACTIVA + SELECTOR DE CARÁTULAS -->
+    <section id="view-face" class="view view-face is-active" aria-label="Carátula Activa">
+      <header id="face-topbar" class="face-topbar">
+        <button id="btn-open-watch-selector" class="glass-chip" type="button" title="Cambiar carátula">
+          <span id="face-date-badge">MIÉ 9 DIC</span>
+        </button>
+        <div id="face-weather-badge" class="glass-chip" data-open-modal="modal-weather" role="button" tabindex="0" title="Abrir Clima">
+          <span id="face-weather-icon">☀️</span>
+          <span id="face-weather-temp">--°</span>
+        </div>
+      </header>
+
+      <!-- Carrusel horizontal de carátulas -->
+      <div id="watch-switcher-stage" class="watch-switcher-stage" role="region" aria-label="Selector de carátulas">
+        <div id="watch-face-title" class="watch-face-title hidden">Fluido</div>
+        <div id="watch-carousel" class="watch-carousel"></div>
+
+        <!-- Barra de edición de carátula: TIPO | FONDO | COLOR -->
+        <div id="watch-edit-drawer" class="watch-edit-drawer hidden">
+          <div class="watch-edit-tabs" role="tablist" aria-label="Opciones de carátula">
+            <button type="button" class="watch-tab-btn is-active" data-watch-edit-tab="tipo">TIPO</button>
+            <button type="button" class="watch-tab-btn" data-watch-edit-tab="fondo">FONDO</button>
+            <button type="button" class="watch-tab-btn" data-watch-edit-tab="color">COLOR</button>
+          </div>
+
+          <div id="watch-panel-tipo" class="watch-edit-panel">
+            <button type="button" class="glass-chip" data-watch-type="stacked">Fluido</button>
+            <button type="button" class="glass-chip" data-watch-type="glass">Digital</button>
+            <button type="button" class="glass-chip" data-watch-type="analog">Analógico</button>
+            <button type="button" class="glass-chip" data-watch-type="weather">Clima</button>
+          </div>
+
+          <div id="watch-panel-fondo" class="watch-edit-panel hidden">
+            <div id="watch-code-wp-grid" class="watch-code-wp-grid"></div>
+            <button id="watch-upload-photo-btn" type="button" class="glass-chip">＋ Ajustar foto</button>
+            <input id="watch-photo-input" type="file" accept="image/*" class="hidden" />
+          </div>
+
+          <div id="watch-panel-color" class="watch-edit-panel hidden">
+            <div id="watch-color-swatches" class="watch-color-swatches"></div>
+          </div>
+        </div>
+
+        <div id="watch-switcher-actions" class="watch-switcher-actions hidden">
+          <button id="watch-edit-btn" class="watch-edit-pill" type="button">Editar</button>
+          <button id="watch-done-btn" class="glass-chip" type="button">Listo</button>
+        </div>
+
+        <button id="watch-add-floating-btn" class="watch-add-floating-btn hidden" type="button" aria-label="Nueva carátula" title="Nueva carátula">+</button>
+      </div>
+
+      <!-- Carátula activa a pantalla completa -->
+      <div id="face-center-wrapper" class="face-center-wrapper">
+        <div id="face-style-stacked" class="face-stage face-stacked hidden">
+          <div class="clock-stack">
+            <div id="clock-hour" class="clock-hour">11</div>
+            <div id="clock-minutes" class="clock-minutes">:57</div>
+          </div>
+        </div>
+
+        <div id="face-style-glass" class="face-stage face-glass">
+          <div id="clock-full-glass" class="clock-full-glass">11:57</div>
+        </div>
+
+        <div id="face-style-analog" class="face-stage face-analog hidden">
+          <div class="big-analog-clock">
+            <div id="big-analog-ticks" class="analog-ticks"></div>
+            <div id="big-hand-hour" class="hand hand-hour"></div>
+            <div id="big-hand-min" class="hand hand-min"></div>
+            <div id="big-hand-sec" class="hand hand-sec"></div>
+            <span class="analog-dot"></span>
+          </div>
+        </div>
+
+        <!-- Carátula de clima -->
+        <div id="face-style-weather" class="face-stage face-weather-hero hidden">
+          <canvas id="face-weather-canvas" class="face-weather-canvas" aria-hidden="true"></canvas>
+          <div class="wf-top-row">
+            <div class="wf-cond-group">
+              <div class="wf-cond">
+                <span id="wf-cond-ico" class="wf-cond-ico">☁️</span>
+                <span id="wf-cond">Nublado</span>
+              </div>
+              <div id="wf-hl" class="wf-hl">H:--° L:--°</div>
+            </div>
+            <div id="wf-clock" class="wf-clock">11:57</div>
+          </div>
+
+          <div id="wf-giant-temp" class="wf-giant-temp">--°</div>
+
+          <div id="wf-hourly-row" class="wf-hourly-row">
+            <div class="wf-hour-slot">
+              <small id="wf-h0-label">--</small>
+              <span id="wf-h0-ico" class="wf-hour-ico">☁️</span>
+              <strong id="wf-h0-temp">--°</strong>
+            </div>
+            <div class="wf-hour-slot">
+              <small id="wf-h1-label">--</small>
+              <span id="wf-h1-ico" class="wf-hour-ico">⛅</span>
+              <strong id="wf-h1-temp">--°</strong>
+            </div>
+            <div class="wf-hour-slot">
+              <small id="wf-h2-label">--</small>
+              <span id="wf-h2-ico" class="wf-hour-ico">☁️</span>
+              <strong id="wf-h2-temp">--°</strong>
+            </div>
+            <div class="wf-hour-slot">
+              <small id="wf-h3-label">--</small>
+              <span id="wf-h3-ico" class="wf-hour-ico">☁️</span>
+              <strong id="wf-h3-temp">--°</strong>
+            </div>
+          </div>
+        </div>
+
+        <button id="face-alarm-pill" class="iphone-alarm-pill hidden" data-open-modal="modal-alarms" type="button" title="Gestionar alarmas">
+          <span class="alarm-bell-icon">⏰</span>
+          <span id="face-alarm-time-text"></span>
+        </button>
+      </div>
+    </section>
+
+    <!-- MODAL DE VISTA PREVIA Y AJUSTE DE IMAGEN ANTES DE ACEPTAR -->
+    <section id="modal-image-crop" class="subview" aria-label="Ajustar imagen">
+      <div class="subview-header">
+        <button id="btn-cancel-image-crop" class="glass-circle-btn" type="button">✕</button>
+        <h2>Ajustar imagen</h2>
+        <button id="btn-accept-image-crop" class="glass-btn-primary" type="button">Aceptar</button>
+      </div>
+
+      <div class="crop-stage-wrap">
+        <div class="crop-frame">
+          <div id="img-crop-preview-box" class="crop-preview-box"></div>
+        </div>
+
+        <div class="crop-controls-card">
+          <div class="crop-control-row">
+            <label for="crop-scale-range">Zoom</label>
+            <strong id="crop-scale-val">105%</strong>
+          </div>
+          <input id="crop-scale-range" type="range" min="100" max="200" value="105" />
+
+          <div class="crop-control-row">
+            <label for="crop-x-range">Desplazar horizontal</label>
+          </div>
+          <input id="crop-x-range" type="range" min="-50" max="50" value="0" />
+
+          <div class="crop-control-row">
+            <label for="crop-y-range">Desplazar vertical</label>
+          </div>
+          <input id="crop-y-range" type="range" min="-50" max="50" value="0" />
+
+          <div class="crop-control-row">
+            <label for="crop-bright-range">Brillo del fondo</label>
+            <strong id="crop-bright-val">100%</strong>
+          </div>
+          <input id="crop-bright-range" type="range" min="45" max="135" value="100" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Barra inferior: desliza hacia arriba para abrir Inicio / Apps -->
+    <button id="home-handle" class="home-handle" aria-label="Abrir Inicio y Apps" title="Inicio">
+      <span></span>
+    </button>
+
+    <!-- PANTALLA UNIVERSAL DE INICIO (SALE DESDE ABAJO HACIA ARRIBA) -->
+    <aside id="home-sheet" class="home-sheet hidden" aria-label="Pantalla de Inicio">
+      <div id="home-sheet-scroll" class="home-sheet-inner">
+        <header class="hv-home-header">
+          <div class="hv-greeting-block">
+            <span id="home-greeting-prefix">BUENOS DÍAS,</span>
+            <strong id="home-user-name">Usuario</strong>
+          </div>
+          <button id="home-user-avatar" class="hv-avatar-btn" type="button" title="Perfil de usuario">US</button>
+        </header>
+
+        <div class="hv-app-grid">
+          <button class="hv-ios-app" data-open-modal="modal-alarms" type="button">
+            <span class="hv-app-squircle is-alarms">
+              <span class="hv-icon-clock-ring"></span>
+            </span>
+            <span class="hv-app-name">Reloj</span>
+          </button>
+
+          <button class="hv-ios-app" data-open-modal="modal-dashboard" type="button">
+            <span class="hv-app-squircle is-calendar">
+              <small id="home-cal-dayname">MIÉ</small>
+              <strong id="home-cal-daynum">9</strong>
+            </span>
+            <span class="hv-app-name">Calendario</span>
+          </button>
+
+          <article class="glass-card hv-widget-sun" data-open-modal="modal-weather" role="button" tabindex="0">
+            <div class="hws-top">
+              <span class="hws-label">☀ AMANECER</span>
+              <div id="hs-sunrise-time" class="hws-time">6:14<small>AM</small></div>
+            </div>
+            <svg class="hws-arc" viewBox="0 0 220 56" preserveAspectRatio="none" aria-hidden="true">
+              <line x1="0" y1="36" x2="220" y2="36" stroke="rgba(255,255,255,0.22)" stroke-width="1.5" />
+              <path d="M 10 48 Q 110 -8 210 48" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="2.5" stroke-linecap="round" />
+              <circle cx="110" cy="20" r="5" fill="#ffffff" />
+            </svg>
+            <div id="hs-sunset-time" class="hws-footer">Atardecer: 17:42</div>
+          </article>
+
+          <button class="hv-ios-app" data-open-modal="modal-reminders" type="button">
+            <span class="hv-app-squircle is-reminders">
+              <span id="home-reminders-badge" class="hv-app-badge hidden">0</span>
+              <span class="hv-rem-lines">
+                <i></i><i></i><i></i>
+              </span>
+            </span>
+            <span class="hv-app-name">Recordatorios</span>
+          </button>
+
+          <button class="hv-ios-app" data-open-modal="modal-timer" type="button">
+            <span class="hv-app-squircle is-focus">
+              <span class="hv-focus-glyph">⏱</span>
+            </span>
+            <span class="hv-app-name">Enfoque</span>
+          </button>
+
+          <article id="hw-reminders-widget" class="glass-card hv-widget-reminders" data-open-modal="modal-reminders" role="button" tabindex="0">
+            <div class="hwr-header">
+              <span class="hwr-title">Recordatorios</span>
+              <strong id="hw-rem-count" class="hwr-count">0</strong>
+            </div>
+            <ul id="hw-rem-list" class="hwr-list">
+              <li class="hw-rem-empty">Todo al día · Sin pendientes</li>
+            </ul>
+          </article>
+
+          <button class="hv-ios-app" data-open-modal="modal-weather" type="button">
+            <span class="hv-app-squircle is-weather">
+              <span class="hv-weather-sun">☀</span>
+            </span>
+            <span class="hv-app-name">Clima</span>
+          </button>
+
+          <button class="hv-ios-app" data-open-modal="modal-settings" type="button">
+            <span class="hv-app-squircle is-settings">
+              <span class="hv-settings-gear">⚙</span>
+            </span>
+            <span class="hv-app-name">Ajustes</span>
+          </button>
+        </div>
+
+        <button id="home-sheet-close-bar" class="ios-home-bar" type="button" aria-label="Cerrar Inicio">
+          <span></span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- APP COMPLETA: RECORDATORIOS + TODOIST API V1 -->
+    <section id="modal-reminders" class="subview reminders-app-view" aria-label="Recordatorios">
+      <div class="rem-app-topbar">
+        <div class="rem-topbar-left">
+          <button class="glass-circle-btn" data-close-modal="modal-reminders" type="button" aria-label="Cerrar Recordatorios">✕</button>
+          <span id="rem-sync-status" class="rem-sync-pill" data-state="idle">Todoist listo</span>
+        </div>
+        <div class="rem-topbar-right">
+          <button id="rem-sync-btn" class="glass-circle-btn" type="button" title="Sincronizar con Todoist" aria-label="Sincronizar">↻</button>
+          <button id="rem-toggle-new-btn" class="glass-circle-btn rem-plus-btn" type="button" title="Nuevo recordatorio" aria-label="Agregar">+</button>
+          <span class="subview-clock" id="reminders-app-clock">11:57</span>
+        </div>
+      </div>
+
+      <div class="rem-app-scroll">
+        <div class="rem-hero-row">
+          <h1 class="rem-hero-title">Reminders</h1>
+        </div>
+
+        <form id="rem-new-form" class="rem-compose-card hidden">
+          <input id="rem-input-title" type="text" placeholder="Nuevo recordatorio (se sincroniza con Todoist)..." maxlength="120" required />
+          <div class="rem-compose-row">
+            <input id="rem-input-date" type="date" aria-label="Fecha límite" />
+            <input id="rem-input-time" type="time" aria-label="Hora" />
+            <select id="rem-input-priority" aria-label="Prioridad">
+              <option value="1">Normal</option>
+              <option value="3">Alta (!)</option>
+              <option value="4">Urgente (!!)</option>
+            </select>
+            <select id="rem-input-project" aria-label="Lista">
+              <option value="">Bandeja de entrada</option>
+            </select>
+            <button type="submit" class="glass-btn-primary">Guardar</button>
+          </div>
+        </form>
+
+        <div class="rem-smart-grid">
+          <button type="button" class="rem-smart-card is-red" data-rem-smart="scheduled">
+            <div class="rem-smart-top">
+              <span class="rem-smart-ico">📅</span>
+              <strong id="rem-count-scheduled" class="rem-smart-num">0</strong>
+            </div>
+            <span class="rem-smart-label">Programados</span>
+          </button>
+
+          <button id="rem-card-green" type="button" class="rem-smart-card is-green" data-rem-smart="green">
+            <div class="rem-smart-top">
+              <span class="rem-smart-ico">🛒</span>
+              <strong id="rem-count-green" class="rem-smart-num">0</strong>
+            </div>
+            <span id="rem-label-green" class="rem-smart-label">Compras</span>
+          </button>
+
+          <button type="button" class="rem-smart-card is-purple" data-rem-smart="priority">
+            <div class="rem-smart-top">
+              <span class="rem-smart-ico">⚡</span>
+              <strong id="rem-count-priority" class="rem-smart-num">0</strong>
+            </div>
+            <span class="rem-smart-label">Prioritarios</span>
+          </button>
+
+          <button type="button" class="rem-smart-card is-blue" data-rem-smart="all">
+            <div class="rem-smart-top">
+              <span class="rem-smart-ico">🏠</span>
+              <strong id="rem-count-all" class="rem-smart-num">0</strong>
+            </div>
+            <span class="rem-smart-label">Mis Tareas</span>
+          </button>
+        </div>
+
+        <section class="rem-section-block" aria-label="Mis listas">
+          <div id="rem-projects-list" class="rem-projects-group"></div>
+          <button id="rem-add-list-toggle" class="rem-add-list-btn" type="button">
+            <span>⊕</span>
+            <span>Agregar lista</span>
+          </button>
+          <form id="rem-new-list-form" class="glass-input-bar hidden">
+            <input id="rem-new-list-name" type="text" placeholder="Nombre de la nueva lista en Todoist..." maxlength="45" />
+            <button type="submit" class="glass-btn-primary">Crear</button>
+          </form>
+        </section>
+
+        <section class="rem-section-block" aria-label="Tareas pendientes">
+          <div class="rem-list-header">
+            <h2 id="rem-active-list-title" class="rem-active-title">Mis Tareas</h2>
+          </div>
+          <ul id="rem-tasks-list" class="rem-tasks-list"></ul>
+        </section>
+      </div>
+
+      <button class="ios-home-bar" data-close-modal="modal-reminders" type="button" aria-label="Volver"><span></span></button>
+    </section>
+
+    <!-- APP COMPLETA: RELOJ -->
+    <section id="modal-alarms" class="subview clock-app-view" aria-label="Reloj">
+      <div class="clock-app-topbar">
+        <button class="glass-circle-btn" data-close-modal="modal-alarms" type="button" aria-label="Cerrar Reloj">✕</button>
+        <h2 id="clock-app-section-title" class="clock-app-title">Alarmas</h2>
+        <div class="clock-topbar-right">
+          <button id="clock-app-add-btn" class="glass-circle-btn clock-plus-btn" type="button" aria-label="Agregar">+</button>
+          <span class="subview-clock" id="alarms-app-clock">11:57</span>
+        </div>
+      </div>
+
+      <div id="clock-app-body" class="clock-app-body">
+        <div id="clock-tab-alarms" class="clock-tab-panel is-active">
+          <form id="alarm-form" class="glass-input-bar clock-alarm-drawer hidden">
+            <input id="alarm-time-input" type="time" value="07:00" required />
+            <input id="alarm-label-input" type="text" placeholder="Etiqueta (ej. Despertar)" maxlength="40" />
+            <button type="submit" class="glass-btn-primary">Guardar</button>
+          </form>
+
+          <section class="clock-section-block" aria-label="Modo dormir">
+            <div class="clock-section-header">
+              <span>🛏️ Modo dormir</span>
+            </div>
+            <div class="clock-sleep-card">
+              <div class="clock-sleep-left">
+                <strong id="sleep-mode-state" class="clock-sleep-time">Desactivado</strong>
+                <span id="sleep-mode-summary" class="clock-sleep-sub">Solo afecta a las carátulas</span>
+              </div>
+              <button id="sleep-now-btn" class="clock-change-pill" type="button">ACTIVAR</button>
+            </div>
+          </section>
+
+          <section class="clock-section-block" aria-label="Otras alarmas">
+            <div class="clock-section-header">
+              <span>Otras</span>
+            </div>
+            <ul id="alarms-list" class="alarms-list clock-alarms-list"></ul>
+          </section>
+        </div>
+
+        <div id="clock-tab-stopwatch" class="clock-tab-panel hidden">
+          <div class="stopwatch-stage">
+            <div class="stopwatch-mode-switch">
+              <button id="sw-mode-digital" class="glass-chip is-accent" type="button">Digital</button>
+              <button id="sw-mode-analog" class="glass-chip" type="button">Analógico</button>
+            </div>
+
+            <div id="sw-digital-face" class="sw-digital-face">00:00.00</div>
+
+            <div id="sw-analog-face" class="sw-analog-face hidden">
+              <canvas id="sw-dial-canvas" width="280" height="280" aria-label="Esfera de cronómetro"></canvas>
+              <div id="sw-analog-readout" class="sw-analog-readout">00:00.00</div>
+            </div>
+
+            <div class="sw-controls-row">
+              <button id="sw-lap-btn" class="sw-round-btn is-secondary" type="button" disabled>Vuelta</button>
+              <button id="sw-start-btn" class="sw-round-btn is-start" type="button">Iniciar</button>
+            </div>
+
+            <ul id="sw-laps-list" class="sw-laps-list"></ul>
+          </div>
+        </div>
+
+        <div id="clock-tab-timers" class="clock-tab-panel hidden">
+          <form id="custom-timer-form" class="glass-input-bar clock-timer-drawer hidden">
+            <input id="custom-timer-label" type="text" placeholder="Nombre (ej. Café)" maxlength="30" />
+            <input id="custom-timer-mins" type="number" min="1" max="180" value="10" aria-label="Minutos" />
+            <button type="submit" class="glass-btn-primary">Iniciar</button>
+          </form>
+
+          <div class="clock-section-header">
+            <span>En curso</span>
+          </div>
+          <div id="active-timers-list" class="active-timers-list"></div>
+
+          <div class="clock-section-header">
+            <span>Recientes</span>
+          </div>
+          <div id="recent-timers-list" class="recent-timers-list"></div>
+        </div>
+
+        <div id="clock-tab-world" class="clock-tab-panel hidden">
+          <div id="world-city-picker" class="world-city-picker hidden">
+            <input id="world-city-search" type="search" placeholder="Buscar ciudad..." autocomplete="off" />
+            <div id="world-city-results" class="world-city-results"></div>
+          </div>
+
+          <ul id="world-clock-list" class="world-clock-list"></ul>
+        </div>
+      </div>
+
+      <nav class="clock-bottom-dock" aria-label="Secciones de Reloj">
+        <button class="clock-dock-item is-active" data-clock-tab="alarms" type="button">
+          <span class="clock-dock-ico">⏰</span>
+          <span>Alarmas</span>
+        </button>
+        <button class="clock-dock-item" data-clock-tab="stopwatch" type="button">
+          <span class="clock-dock-ico">⏱️</span>
+          <span>Cronómetro</span>
+        </button>
+        <button class="clock-dock-item" data-clock-tab="timers" type="button">
+          <span class="clock-dock-ico">⏳</span>
+          <span>Temporizadores</span>
+        </button>
+        <button class="clock-dock-item" data-clock-tab="world" type="button">
+          <span class="clock-dock-ico">🌐</span>
+          <span>Reloj Mundial</span>
+        </button>
+      </nav>
+
+      <div id="clock-toast" class="clock-toast hidden" role="status" aria-live="polite"></div>
+
+      <button class="ios-home-bar" data-close-modal="modal-alarms" type="button" aria-label="Volver"><span></span></button>
+    </section>
+
+    <!-- SUB-PANTALLA: CALENDARIO / AGENDA -->
+    <section id="modal-dashboard" class="subview calendar-app-view" aria-label="Calendario">
+      <header class="calendar-topbar">
+        <button class="calendar-back-btn" data-close-modal="modal-dashboard" type="button" aria-label="Cerrar Calendario">‹</button>
+        <div class="calendar-heading">
+          <span class="calendar-eyebrow">KRONOVIEW · AGENDA</span>
+          <h2 id="calendar-month-label">Calendario</h2>
+        </div>
+        <div class="calendar-header-actions">
+          <span class="subview-clock" id="dash-clock">11:57</span>
+          <button id="calendar-today-btn" class="calendar-today-btn" type="button">Hoy</button>
+        </div>
+      </header>
+
+      <main id="calendar-main" class="calendar-main">
+        <section class="calendar-month-panel" aria-label="Vista mensual">
+          <div class="calendar-month-toolbar">
+            <div>
+              <p id="calendar-month-context" class="calendar-month-context"></p>
+              <span id="calendar-month-summary" class="calendar-month-summary"></span>
+            </div>
+            <div class="calendar-month-nav">
+              <button id="calendar-prev-month" type="button" aria-label="Mes anterior">‹</button>
+              <button id="calendar-next-month" type="button" aria-label="Mes siguiente">›</button>
+            </div>
+          </div>
+
+          <div class="calendar-weekdays" aria-hidden="true">
+            <span>Dom</span><span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span>Sáb</span>
+          </div>
+          <div id="calendar-grid" class="calendar-grid" role="grid" aria-label="Días del mes"></div>
+        </section>
+
+        <section class="calendar-agenda" aria-label="Agenda del día">
+          <div class="calendar-agenda-header">
+            <div>
+              <span class="calendar-eyebrow">AGENDA DEL DÍA</span>
+              <h3 id="calendar-agenda-title"></h3>
+            </div>
+            <button class="calendar-add-btn" data-close-modal="modal-dashboard" data-open-modal="modal-reminders" type="button">+ Recordatorio</button>
+          </div>
+          <div id="calendar-agenda-events" class="calendar-agenda-events"></div>
+        </section>
+      </main>
+
+      <section id="calendar-event-detail" class="calendar-event-detail hidden" aria-label="Detalle del evento">
+        <button id="calendar-detail-back" class="calendar-detail-back" type="button">‹ <span>Agenda</span></button>
+        <article class="calendar-event-detail-card">
+          <span id="calendar-detail-color" class="calendar-detail-color"></span>
+          <span class="calendar-eyebrow">RECORDATORIO</span>
+          <h2 id="calendar-detail-title"></h2>
+          <p id="calendar-detail-time" class="calendar-detail-time"></p>
+          <p id="calendar-detail-description" class="calendar-detail-description"></p>
+          <div class="calendar-detail-meta">
+            <span id="calendar-detail-project"></span>
+            <span id="calendar-detail-priority"></span>
+          </div>
+          <button class="calendar-add-btn" data-close-modal="modal-dashboard" data-open-modal="modal-reminders" type="button">Abrir Recordatorios</button>
+        </article>
+      </section>
+
+      <button class="ios-home-bar" data-close-modal="modal-dashboard" type="button" aria-label="Volver"><span></span></button>
+    </section>
+
+    <!-- SUB-PANTALLA: ENFOQUE / TEMPORIZADOR -->
+    <section id="modal-timer" class="subview" aria-label="Temporizador">
+      <div class="subview-header">
+        <button class="glass-circle-btn" data-close-modal="modal-timer" type="button">✕</button>
+        <h2>Enfoque</h2>
+        <span class="subview-clock" id="timer-app-clock">11:57</span>
+      </div>
+
+      <div class="timer-center">
+        <div id="timer-display" class="timer-display">25:00</div>
+        <div class="preset-row">
+          <button class="glass-chip" data-preset="15" type="button">15 min</button>
+          <button class="glass-chip" data-preset="25" type="button">25 min</button>
+          <button class="glass-chip" data-preset="45" type="button">45 min</button>
+        </div>
+        <div class="preset-row">
+          <button id="timer-start-btn" class="glass-btn-primary" type="button">Iniciar</button>
+          <button id="timer-reset-btn" class="glass-chip" type="button">Reiniciar</button>
+        </div>
+      </div>
+
+      <button class="ios-home-bar" data-close-modal="modal-timer" type="button" aria-label="Volver"><span></span></button>
+    </section>
+
+    <!-- APP COMPLETA: CLIMA -->
+    <section id="modal-weather" class="subview weather-app-view" aria-label="Clima">
+      <canvas id="wx-sky-canvas" class="wx-sky-canvas" aria-hidden="true"></canvas>
+      <div class="wx-app-topbar">
+        <button class="glass-circle-btn" data-close-modal="modal-weather" type="button" aria-label="Cerrar Clima">✕</button>
+        <div class="wx-topbar-center">
+          <h2 id="weather-modal-city" class="wx-topbar-city">Ciudad de México</h2>
+          <span id="wx-topbar-sub" class="wx-topbar-sub">Mi ubicación</span>
+        </div>
+        <div class="wx-topbar-actions">
+          <button id="wx-more-menu-btn" class="glass-circle-btn" type="button" aria-label="Opciones de Clima">•••</button>
+          <span class="subview-clock" id="weather-app-clock">11:57</span>
+
+          <div id="wx-more-popover" class="wx-more-popover hidden" role="menu">
+            <button id="wx-action-edit-list" class="wx-menu-item" type="button" role="menuitem">
+              <span>✎</span>
+              <span>Editar lista</span>
+            </button>
+            <button id="wx-action-notifications" class="wx-menu-item" type="button" role="menuitem">
+              <span>🔔</span>
+              <span>Notificaciones</span>
+            </button>
+            <div class="wx-menu-divider"></div>
+            <button id="wx-unit-c" class="wx-menu-item" type="button" role="menuitem">
+              <span id="wx-unit-c-check">✓</span>
+              <span>°C Celsius</span>
+            </button>
+            <button id="wx-unit-f" class="wx-menu-item" type="button" role="menuitem">
+              <span id="wx-unit-f-check" class="hidden">✓</span>
+              <span>°F Fahrenheit</span>
+            </button>
+            <div class="wx-menu-divider"></div>
+            <button id="btn-refresh-gps" class="wx-menu-item" type="button" role="menuitem">
+              <span>📍</span>
+              <span>Actualizar ubicación</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="wx-app-scroll">
+        <div class="wx-hero-block">
+          <span id="wd-big-icon" class="wd-big-icon">⛅</span>
+          <div id="wd-big-temp" class="wd-big-temp">--°</div>
+          <div id="wd-big-desc" class="wd-big-desc">Actualizando...</div>
+        </div>
+
+        <section class="wx-glass-panel" aria-label="Pronóstico por horas">
+          <div class="wx-panel-header">
+            <span>🕒 PRONÓSTICO POR HORAS</span>
+          </div>
+          <div id="wx-hourly-strip" class="wx-hourly-strip"></div>
+        </section>
+
+        <section class="wx-glass-panel" aria-label="Pronóstico 10 días">
+          <div class="wx-panel-header">
+            <span>📅 PRONÓSTICO 10 DÍAS</span>
+          </div>
+          <div id="wx-daily-list" class="wx-daily-list"></div>
+        </section>
+
+        <div class="wx-metrics-grid">
+          <article class="wx-metric-tile">
+            <span class="wx-tile-label">🌡️ SENSACIÓN</span>
+            <strong id="wd-feels" class="wx-tile-value">--°</strong>
+            <small>Temperatura percibida</small>
+          </article>
+          <article class="wx-metric-tile">
+            <span class="wx-tile-label">💧 HUMEDAD</span>
+            <strong id="wd-humidity" class="wx-tile-value">--%</strong>
+            <small>Humedad relativa actual</small>
+          </article>
+          <article class="wx-metric-tile">
+            <span class="wx-tile-label">💨 VIENTO</span>
+            <strong id="wd-wind" class="wx-tile-value">-- km/h</strong>
+            <small>Velocidad sostenida</small>
+          </article>
+          <article class="wx-metric-tile">
+            <span class="wx-tile-label">🌇 ATARDECER</span>
+            <strong id="wd-sunset" class="wx-tile-value">--:--</strong>
+            <small>Puesta de sol local</small>
+          </article>
+        </div>
+
+        <section class="wx-glass-panel" aria-label="Ubicaciones guardadas">
+          <div class="wx-panel-header">
+            <span>🌎 UBICACIONES</span>
+          </div>
+
+          <div class="wx-search-bar">
+            <span>🔍</span>
+            <input id="wx-search-input" type="search" placeholder="Buscar ciudad o aeropuerto" autocomplete="off" />
+          </div>
+          <div id="wx-search-results" class="wx-search-results hidden"></div>
+
+          <div id="wx-cities-list" class="wx-cities-list"></div>
+        </section>
+
+        <footer class="wx-attribution">
+          Pronóstico por
+          <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo.com</a>
+          (CC BY 4.0) · Mapa y ubicación por
+          <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>
+        </footer>
+      </div>
+
+      <button class="ios-home-bar" data-close-modal="modal-weather" type="button" aria-label="Volver"><span></span></button>
+    </section>
+
+    <!-- SUB-PANTALLA: AJUSTES -->
+    <section id="modal-settings" class="subview settings-app-view" aria-label="Ajustes">
+      <header class="settings-app-topbar">
+        <button id="settings-back-btn" class="settings-back-btn hidden" type="button" aria-label="Volver a Ajustes">‹</button>
+        <h1 id="settings-header-title" class="settings-header-title">Ajustes</h1>
+        <div class="settings-header-actions">
+          <span class="subview-clock" id="settings-app-clock">11:57</span>
+          <button class="glass-circle-btn settings-close-btn" data-close-modal="modal-settings" type="button" aria-label="Cerrar Ajustes">✕</button>
+        </div>
+      </header>
+
+      <div class="settings-stage">
+        <main class="settings-page is-active" id="settings-home-panel" data-settings-page="home">
+          <div class="settings-page-content">
+            <label class="settings-search-box" for="settings-search-input">
+              <span aria-hidden="true">⌕</span>
+              <input id="settings-search-input" type="search" placeholder="Buscar" autocomplete="off" />
+            </label>
+
+            <div class="settings-category-list">
+              <button class="settings-category-card" type="button" data-settings-open="profile" data-settings-search="perfil usuario cuenta nombre dispositivo">
+                <span class="settings-category-icon settings-avatar-mark is-profile" id="settings-home-avatar" aria-hidden="true"><span>U</span><i></i></span>
+                <span class="settings-category-copy"><strong id="settings-home-name">Usuario</strong><small>Cuenta local · Este dispositivo</small></span>
+                <span class="settings-chevron" aria-hidden="true">›</span>
+              </button>
+              <button class="settings-category-card" type="button" data-settings-open="general" data-settings-search="general sistema todoist sincronización idioma reiniciar ajustes">
+                <span class="settings-category-icon is-general" aria-hidden="true">⚙</span>
+                <span class="settings-category-copy"><strong>General</strong><small>Sistema, sincronización e idioma</small></span>
+                <span class="settings-chevron" aria-hidden="true">›</span>
+              </button>
+              <button class="settings-category-card" type="button" data-settings-open="people" data-settings-search="personas dispositivo principal reconocimiento acceso compartido">
+                <span class="settings-category-icon is-people" aria-hidden="true">♧</span>
+                <span class="settings-category-copy"><strong>Personas</strong><small>Dispositivos y acceso</small></span>
+                <span class="settings-chevron" aria-hidden="true">›</span>
+              </button>
+              <button class="settings-category-card" type="button" data-settings-open="appearance" data-settings-search="apariencia tema claro oscuro automático crystal glass opacidad desenfoque">
+                <span class="settings-category-icon is-appearance" aria-hidden="true">◐</span>
+                <span class="settings-category-copy"><strong>Apariencia</strong><small>Tema y Crystal Glass</small></span>
+                <span class="settings-chevron" aria-hidden="true">›</span>
+              </button>
+              <button class="settings-category-card" type="button" data-settings-open="display" data-settings-search="carátulas pantalla brillo gestos 24 horas">
+                <span class="settings-category-icon is-display" aria-hidden="true">▣</span>
+                <span class="settings-category-copy"><strong>Carátulas y Pantalla</strong><small>Carátula activa, gestos y brillo</small></span>
+                <span class="settings-chevron" aria-hidden="true">›</span>
+              </button>
+            </div>
+            <p id="settings-search-empty" class="settings-empty hidden">No se encontraron opciones.</p>
+          </div>
+        </main>
+
+        <section class="settings-page" data-settings-page="profile" aria-label="Perfil de usuario">
+          <div class="settings-page-content">
+            <div class="settings-profile-summary settings-surface">
+              <div class="settings-avatar-mark" id="settings-profile-avatar" aria-hidden="true"><span>U</span><i></i></div>
+              <div class="settings-profile-meta">
+                <strong id="settings-profile-name">Usuario</strong>
+                <span>Cuenta local · Este dispositivo</span>
+              </div>
+            </div>
+            <div class="settings-option-card">
+              <label class="settings-option-label" for="set-username">Nombre en pantalla</label>
+              <input id="set-username" type="text" maxlength="24" placeholder="Tu nombre" />
+            </div>
+            <div class="settings-option-card profile-photo-card">
+              <div class="settings-option-copy">
+                <strong>Foto de perfil</strong>
+                <small>Se guarda en este dispositivo; no se envía a ningún servidor.</small>
+              </div>
+              <div class="profile-photo-actions">
+                <button id="profile-photo-choose" class="glass-chip" type="button">Elegir foto</button>
+                <button id="profile-photo-remove" class="glass-chip hidden" type="button">Quitar foto</button>
+                <input id="profile-photo-input" class="hidden" type="file" accept="image/*" aria-label="Elegir foto de perfil" />
+              </div>
+              <small id="profile-photo-status" class="profile-photo-status" role="status" aria-live="polite"></small>
+            </div>
+            <p class="settings-group-note">Tu nombre y foto se muestran en la carátula principal y el Centro de Control.</p>
+          </div>
+        </section>
+
+        <section class="settings-page" data-settings-page="general" aria-label="General">
+          <div class="settings-page-content">
+            <div class="settings-option-card settings-option-row">
+              <span class="settings-option-icon" aria-hidden="true">ⓘ</span>
+              <span class="settings-option-copy"><strong>Información del sistema</strong><small>KronoView · HomeOS</small></span>
+              <span class="settings-option-value">1.0</span>
+            </div>
+            <div class="settings-option-card settings-option-row">
+              <span class="settings-option-icon" aria-hidden="true">🌐</span>
+              <span class="settings-option-copy"><strong>Idioma</strong><small>Idioma de la interfaz</small></span>
+              <span class="settings-option-value">Español</span>
+            </div>
+            <div class="settings-option-card">
+              <div class="settings-option-heading">
+                <span class="settings-option-icon" aria-hidden="true">✓</span>
+                <span class="settings-option-copy"><strong>Todoist / Sincronización</strong><small>Conecta tu cuenta para sincronizar recordatorios</small></span>
+                <span id="todoist-token-status" class="settings-option-value">Modo local</span>
+              </div>
+              <div class="settings-token-form">
+                <input id="set-todoist-token" type="password" placeholder="API Token de Todoist" autocomplete="off" />
+                <button id="btn-save-todoist-token" class="glass-btn-primary" type="button">Conectar</button>
+              </div>
+            </div>
+            <div class="settings-option-card settings-option-row settings-danger-card">
+              <span class="settings-option-icon" aria-hidden="true">↻</span>
+              <span class="settings-option-copy"><strong>Reiniciar ajustes</strong><small>Restablece las preferencias locales</small></span>
+              <button id="btn-reset-all" class="settings-text-action" type="button">Restablecer</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="settings-page" data-settings-page="people" aria-label="Personas">
+          <div class="settings-page-content">
+            <div class="settings-option-card settings-option-row">
+              <span class="settings-option-icon" aria-hidden="true">▣</span>
+              <span class="settings-option-copy"><strong>Dispositivo principal</strong><small>Dispositivo que muestra la carátula principal</small></span>
+              <span class="settings-option-value">Este dispositivo</span>
+            </div>
+            <div class="settings-option-card settings-option-row">
+              <span class="settings-option-icon" aria-hidden="true">◎</span>
+              <span class="settings-option-copy"><strong>Reconocimiento</strong><small>Identificación de personas</small></span>
+              <span class="settings-option-value">No configurado</span>
+            </div>
+            <div class="settings-option-card settings-option-row">
+              <span class="settings-option-icon" aria-hidden="true">♧</span>
+              <span class="settings-option-copy"><strong>Acceso compartido</strong><small>Personas con acceso al dispositivo</small></span>
+              <span class="settings-option-value">Solo tú</span>
+            </div>
+            <p class="settings-group-note">Las funciones de reconocimiento y acceso compartido requieren configuración del dispositivo.</p>
+          </div>
+        </section>
+
+        <section class="settings-page" data-settings-page="appearance" aria-label="Apariencia">
+          <div class="settings-page-content">
+            <div class="settings-glass-preview" aria-label="Vista previa de Crystal Glass">
+              <div class="settings-preview-card">
+                <div class="settings-preview-scroll" tabindex="0" aria-label="Desplázate por la imagen y el contenido">
+                  <div class="settings-preview-content">
+                    <img class="settings-preview-image" src="images/walpaper_0.png" alt="Fondo predeterminado de KronoView" draggable="false" />
+                    <div class="settings-preview-copy">
+                      <h3>Color en movimiento</h3>
+                      <span class="settings-preview-subtitle">Una vista de KronoView</span>
+                      <p>Desplázate por la ilustración y observa cómo el cristal mezcla sus colores con el contenido que hay detrás.</p>
+                    </div>
+                    <div class="settings-preview-color-scene" aria-hidden="true"></div>
+                  </div>
+                </div>
+                <div class="settings-preview-toolbar" aria-hidden="true">
+                  <span class="settings-preview-menu-icon">☰</span>
+                  <span class="settings-preview-search"><span>⌕</span>Buscar</span>
+                </div>
+              </div>
+              <label class="settings-glass-control" for="set-glass-tint">
+                <span class="settings-glass-endpoint" aria-hidden="true">◫</span>
+                <input id="set-glass-tint" type="range" min="0" max="100" value="35" aria-label="Opacidad de Crystal Glass" />
+                <span class="settings-glass-endpoint" aria-hidden="true">◧</span>
+              </label>
+              <p class="settings-preview-hint">Con más transparencia se ve mejor la imagen; sube el control para dar más cuerpo y contraste al cristal. <span id="set-glass-tint-val" aria-live="polite">35% · Equilibrado</span></p>
+            </div>
+            <div class="settings-option-card">
+              <div class="settings-slider-head">
+                <span class="settings-option-icon" aria-hidden="true">◌</span>
+                <label for="set-glass-blur" class="settings-option-copy"><strong>Intensidad del desenfoque</strong><small>Ajusta el fondo detrás del cristal</small></label>
+                <span id="set-glass-blur-val" class="settings-value-badge">18 px</span>
+              </div>
+              <input id="set-glass-blur" type="range" min="8" max="34" value="18" />
+            </div>
+            <div class="settings-option-card">
+              <div class="settings-option-heading">
+                <span class="settings-option-icon" aria-hidden="true">◐</span>
+                <span class="settings-option-copy"><strong>Tema</strong><small>Elige el aspecto de la interfaz</small></span>
+              </div>
+              <div class="settings-theme-picker" role="group" aria-label="Tema de la interfaz">
+                <button type="button" data-theme-mode="light" aria-pressed="false">Claro</button>
+                <button type="button" data-theme-mode="dark" aria-pressed="true">Oscuro</button>
+                <button type="button" data-theme-mode="auto" aria-pressed="false">Automático</button>
+              </div>
+            </div>
+            <div class="settings-option-card settings-option-row">
+              <span class="settings-option-icon" aria-hidden="true">🌙</span>
+              <span class="settings-option-copy"><strong>Luz nocturna</strong><small>Calidez para ambientes oscuros</small></span>
+              <input id="set-nightmode-switch" class="ios-switch" type="checkbox" />
+            </div>
+          </div>
+        </section>
+
+        <section class="settings-page" data-settings-page="display" aria-label="Carátulas y Pantalla">
+          <div class="settings-page-content">
+            <div class="settings-option-card settings-option-row">
+              <span class="settings-option-icon" aria-hidden="true">⌚</span>
+              <span class="settings-option-copy"><strong>Carátula activa</strong><small>La carátula que se muestra en el reloj</small></span>
+              <span id="settings-active-face" class="settings-option-value">Digital</span>
+            </div>
+            <div class="settings-option-card settings-option-row">
+              <span class="settings-option-icon" aria-hidden="true">✋</span>
+              <span class="settings-option-copy"><strong>Gestos</strong><small>Mantén presionada la pantalla para cambiar carátula</small></span>
+              <span class="settings-chevron" aria-hidden="true">›</span>
+            </div>
+            <div class="settings-option-card">
+              <div class="settings-slider-head">
+                <span class="settings-option-icon" aria-hidden="true">☀</span>
+                <label for="set-brightness" class="settings-option-copy"><strong>Brillo</strong><small>Ajusta la iluminación de la pantalla</small></label>
+                <strong id="set-brightness-val" class="settings-value-badge">92%</strong>
+              </div>
+              <input id="set-brightness" type="range" min="25" max="100" value="92" />
+            </div>
+            <div class="settings-option-card">
+              <div class="settings-slider-head">
+                <span class="settings-option-icon" aria-hidden="true">▤</span>
+                <label for="set-scrim" class="settings-option-copy"><strong>Oscurecimiento del fondo</strong><small>Mejora el contraste de la pantalla</small></label>
+                <strong id="set-scrim-val" class="settings-value-badge">15%</strong>
+              </div>
+              <input id="set-scrim" type="range" min="0" max="65" value="15" />
+            </div>
+            <div class="settings-option-card settings-option-row">
+              <span class="settings-option-icon" aria-hidden="true">◷</span>
+              <span class="settings-option-copy"><strong>Formato de 24 horas</strong><small>Mostrar la hora en formato 24 h</small></span>
+              <input id="set-24hour-switch" class="ios-switch" type="checkbox" />
+            </div>
+            <div class="settings-option-card settings-option-row">
+              <span class="settings-option-icon" aria-hidden="true">ϟ</span>
+              <span class="settings-option-copy"><strong>Mantener pantalla encendida</strong><small>Evita que el dispositivo se suspenda</small></span>
+              <input id="set-wakelock" class="ios-switch" type="checkbox" />
+            </div>
+            <div class="settings-option-card settings-option-row">
+              <span class="settings-option-icon" aria-hidden="true">🌙</span>
+              <span class="settings-option-copy"><strong>Modo dormir</strong><small>Actívalo ahora; solo afecta a las carátulas</small></span>
+              <input id="set-sleep-manual-switch" class="ios-switch" type="checkbox" />
+            </div>
+            <div class="settings-option-card">
+              <div class="settings-option-row">
+                <span class="settings-option-copy"><strong>Programar hora de dormir</strong><small>Se activa cada día a la hora indicada</small></span>
+                <input id="set-sleep-schedule-switch" class="ios-switch" type="checkbox" />
+              </div>
+              <label class="sleep-setting-row" for="set-sleep-time">
+                <span class="settings-option-copy"><strong>Hora</strong><small>Hora local del dispositivo</small></span>
+                <input id="set-sleep-time" class="sleep-setting-input" type="time" value="22:00" />
+              </label>
+              <label class="sleep-setting-row" for="set-sleep-idle-seconds">
+                <span class="settings-option-copy"><strong>Esperar sin actividad</strong><small>Rojo 10 s antes; luego baja más el brillo</small></span>
+                <select id="set-sleep-idle-seconds" class="sleep-setting-input">
+                  <option value="15">15 segundos</option>
+                  <option value="30">30 segundos</option>
+                  <option value="60">1 minuto</option>
+                  <option value="300">5 minutos</option>
+                </select>
+              </label>
+            </div>
+            <p class="settings-group-note">La carátula cambia a rojo 10 segundos antes del tiempo elegido y después atenúa más. Cualquier actividad la restaura; las apps conservan su apariencia normal.</p>
+          </div>
+        </section>
+      </div>
+
+      <button class="ios-home-bar" data-close-modal="modal-settings" type="button" aria-label="Volver"><span></span></button>
+    </section>
+
+    <!-- CENTRO DE CONTROL REDISEÑADO · CRYSTAL GLASS -->
+    <aside id="control-center" class="control-center hidden" aria-label="Centro de Control">
+      <div class="cc-panel">
+        <div class="cc-topbar">
+          <div class="cc-datetime">
+            <span id="cc-date-label" class="cc-date">MIÉRCOLES, DIC 9</span>
+            <strong id="cc-time-label" class="cc-time">3:40 PM</strong>
+          </div>
+          <div class="cc-top-right">
+            <button class="cc-user-pill" type="button" title="Perfil de usuario">
+              <span id="cc-user-avatar" class="cc-user-avatar">US</span>
+              <span id="cc-user-name" class="cc-user-name">Usuario</span>
+            </button>
+            <button id="cc-close" class="glass-circle-btn" type="button" aria-label="Cerrar Centro de Control">✕</button>
+          </div>
+        </div>
+
+        <div class="cc-hero-row">
+          <div class="cc-media-card">
+            <div class="cc-media-top">
+              <div class="cc-media-art">🎵</div>
+              <span class="cc-media-title">Sin reproducción</span>
+              <span class="cc-media-airplay">◉</span>
+            </div>
+            <div class="cc-media-bar"><span></span></div>
+            <div class="cc-media-controls">
+              <span>⏮</span>
+              <span>▶</span>
+              <span>⏭</span>
+            </div>
+          </div>
+
+          <div class="cc-vertical-sliders">
+            <label class="cc-vpill" title="Brillo de pantalla">
+              <div id="cc-brightness-fill" class="cc-vpill-fill" style="height: 89%;"></div>
+              <span class="cc-vpill-icon">☀️</span>
+              <input id="cc-brightness" type="range" min="25" max="100" value="92" aria-label="Brillo" />
+            </label>
+
+            <label class="cc-vpill" title="Opacidad Crystal Glass">
+              <div id="cc-glass-fill" class="cc-vpill-fill" style="height: 35%;"></div>
+              <span class="cc-vpill-icon">💎</span>
+              <input id="cc-glass-tint" type="range" min="0" max="100" value="35" aria-label="Crystal Glass" />
+            </label>
+          </div>
+        </div>
+
+        <div class="cc-circle-row">
+          <button id="cc-dark-btn" class="cc-circle-btn is-on" type="button" title="Modo Oscuro" aria-label="Modo Oscuro">◐</button>
+          <button id="cc-night-btn" class="cc-circle-btn" type="button" title="Luz Nocturna" aria-label="Luz Nocturna">🌙</button>
+          <button id="cc-awake-btn" class="cc-circle-btn" type="button" title="Pantalla siempre activa" aria-label="Siempre activo">☀</button>
+          <button id="cc-fullscreen-btn" class="cc-circle-btn" type="button" title="Pantalla Completa" aria-label="Pantalla Completa">⛶</button>
+          <button id="cc-sync-todoist-btn" class="cc-circle-btn" type="button" title="Sincronizar Todoist" aria-label="Sincronizar Todoist">↻</button>
+        </div>
+
+        <div class="cc-focus-area">
+          <button id="cc-focus-toggle" class="cc-focus-toggle" type="button" aria-controls="cc-focus-menu" aria-expanded="false">
+            <span id="cc-focus-icon" class="cc-focus-icon" aria-hidden="true">◌</span>
+            <span class="cc-focus-copy">
+              <strong id="cc-focus-title">Enfoque</strong>
+              <small id="cc-focus-subtitle">Sin modo activo</small>
+            </span>
+            <span class="cc-focus-chevron" aria-hidden="true">⌃</span>
+          </button>
+        </div>
+
+        <div class="cc-quick-cards">
+          <button class="cc-quick-tile is-bright" data-open-modal="modal-reminders" type="button">
+            <span class="cc-qt-ico">✅</span>
+            <div class="cc-qt-meta">
+              <strong>Recordatorios</strong>
+              <small id="cc-rem-summary">0 pendientes</small>
+            </div>
+          </button>
+
+          <button class="cc-quick-tile" data-open-modal="modal-weather" type="button">
+            <span class="cc-qt-ico">⛅</span>
+            <div class="cc-qt-meta">
+              <strong>Clima</strong>
+              <small>Ver pronóstico</small>
+            </div>
+          </button>
+        </div>
+      </div>
+      <div id="cc-focus-menu" class="cc-focus-menu hidden" role="dialog" aria-modal="true" aria-labelledby="cc-focus-menu-title">
+        <section class="cc-focus-sheet">
+          <header class="cc-focus-menu-header">
+            <div>
+              <h2 id="cc-focus-menu-title">Enfoque</h2>
+              <p>Activa un solo modo a la vez</p>
+            </div>
+            <button id="cc-focus-close" class="glass-circle-btn" type="button" aria-label="Cerrar modos de enfoque">✕</button>
+          </header>
+          <div class="cc-focus-options">
+            <button class="cc-focus-option" type="button" data-focus-mode="do-not-disturb" aria-pressed="false">
+              <span class="cc-focus-option-icon">☾</span>
+              <span><strong>No molestar</strong><small>Perfil de concentración</small></span>
+              <span class="cc-focus-check" aria-hidden="true">✓</span>
+            </button>
+            <button class="cc-focus-option" type="button" data-focus-mode="personal" aria-pressed="false">
+              <span class="cc-focus-option-icon">♙</span>
+              <span><strong>Personal</strong><small>Tiempo personal</small></span>
+              <span class="cc-focus-check" aria-hidden="true">✓</span>
+            </button>
+            <button class="cc-focus-option" type="button" data-focus-mode="sleep" aria-pressed="false">
+              <span class="cc-focus-option-icon">🛏</span>
+              <span><strong>Sueño</strong><small>Carátula roja y tenue al reposar</small></span>
+              <span class="cc-focus-check" aria-hidden="true">✓</span>
+            </button>
+            <button class="cc-focus-option" type="button" data-focus-mode="reduced-interruptions" aria-pressed="false">
+              <span class="cc-focus-option-icon">✳</span>
+              <span><strong>Menos interrupciones</strong><small>Perfil de concentración</small></span>
+              <span class="cc-focus-check" aria-hidden="true">✓</span>
+            </button>
+            <button class="cc-focus-option" type="button" data-focus-mode="work" aria-pressed="false">
+              <span class="cc-focus-option-icon">▣</span>
+              <span><strong>Trabajo</strong><small>Enfoque en tus tareas</small></span>
+              <span class="cc-focus-check" aria-hidden="true">✓</span>
+            </button>
+          </div>
+        </section>
+      </div>
+    </aside>
+
+    <!-- PANTALLA DE ALARMA SONANDO -->
+    <div id="alarm-ringing-overlay" class="alarm-ringing-overlay hidden">
+      <div class="ringing-card">
+        <span class="ringing-icon">⏰</span>
+        <div id="ringing-time" class="ringing-time">07:00</div>
+        <div id="ringing-label" class="ringing-label">Alarma</div>
+        <div class="ringing-actions">
+          <button id="btn-snooze-alarm" class="glass-chip" type="button">Posponer 5 min</button>
+          <button id="btn-stop-alarm" class="glass-btn-primary" type="button">Detener</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/core/store.js"></script>
+  <script src="js/core/liquid-glass.js"></script>
+  <script src="js/core/system.js"></script>
+  <script src="js/apps/clock-faces.js"></script>
+  <script src="js/apps/homeview-grid.js"></script>
+  <script src="js/apps/watch-faces-order.js"></script>
+  <script src="js/apps/alarms-timer.js"></script>
+  <script src="js/apps/reminders.js"></script>
+  <script src="js/apps/calendar.js"></script>
+  <script src="js/apps/sky-canvas.js"></script>
+  <script src="js/apps/weather.js"></script>
+  <script src="js/apps/sleep-mode.js"></script>
+</body>
+</html>

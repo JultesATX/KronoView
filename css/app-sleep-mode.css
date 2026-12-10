@@ -1,0 +1,128 @@
+.view-face.is-sleep-red {
+  background: #000000;
+}
+
+body.is-sleep-face #bg-scrim {
+  background: #000000 !important;
+  transition: background 1.8s ease;
+}
+
+body.is-sleep-face #brightness-overlay {
+  transition: opacity 1.8s ease;
+}
+
+.view-face.is-sleep-red *,
+.view-face.is-sleep-red *::before,
+.view-face.is-sleep-red *::after {
+  animation: none !important;
+  transition-property: color, background-color, border-color, box-shadow, filter, opacity, text-shadow, fill, stroke, -webkit-text-fill-color, backdrop-filter, -webkit-backdrop-filter !important;
+  transition-duration: 1.8s !important;
+  transition-timing-function: ease !important;
+}
+
+.view-face.is-sleep-red .watch-switcher-stage,
+.view-face.is-sleep-red #face-weather-canvas,
+.view-face.is-sleep-red .hand-sec {
+  display: none !important;
+}
+
+.view-face.is-sleep-red,
+.view-face.is-sleep-red * {
+  color: #ff0000 !important;
+  text-shadow: none !important;
+}
+
+.view-face.is-sleep-red .glass-chip,
+.view-face.is-sleep-red .iphone-alarm-pill,
+.view-face.is-sleep-red .big-analog-clock {
+  border-color: #ff0000 !important;
+  background: #000000 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.view-face.is-sleep-red .clock-full-glass {
+  background: none !important;
+  background-image: none !important;
+  color: #ff0000 !important;
+  -webkit-text-fill-color: #ff0000 !important;
+  filter: none !important;
+}
+
+.view-face.is-sleep-red .clock-hour,
+.view-face.is-sleep-red .clock-minutes,
+.view-face.is-sleep-red .wf-cond,
+.view-face.is-sleep-red .wf-hl,
+.view-face.is-sleep-red .wf-clock,
+.view-face.is-sleep-red .wf-giant-temp,
+.view-face.is-sleep-red .wf-hour-slot small,
+.view-face.is-sleep-red .wf-hour-slot strong {
+  color: #ff0000 !important;
+  filter: none !important;
+}
+
+.view-face.is-sleep-red .analog-tick,
+.view-face.is-sleep-red .hand,
+.view-face.is-sleep-red .analog-dot {
+  background: #ff0000 !important;
+  border-color: #ff0000 !important;
+}
+
+.view-face.is-sleep-red .wf-cond-ico svg,
+.view-face.is-sleep-red .wf-hour-ico svg {
+  fill: #ff0000 !important;
+  stroke: #ff0000 !important;
+}
+
+.view-face.is-sleep-red #face-weather-icon,
+.view-face.is-sleep-red .wf-cond-ico,
+.view-face.is-sleep-red .wf-hour-ico {
+  filter: grayscale(1) brightness(0) invert(12%) sepia(100%) saturate(7500%) hue-rotate(0deg) !important;
+}
+
+.sleep-setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.sleep-setting-row .settings-option-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.sleep-setting-row .settings-option-copy strong {
+  font-size: 0.94rem;
+  font-weight: 600;
+}
+
+.sleep-setting-row .settings-option-copy small {
+  color: var(--text-muted);
+  font-size: 0.79rem;
+}
+
+.sleep-setting-input {
+  width: auto;
+  min-width: 126px;
+  padding: 9px 11px;
+  border: 1px solid var(--settings-card-border);
+  border-radius: 12px;
+  background: var(--settings-app-bg);
+  color: var(--text-primary);
+  font: inherit;
+  text-align: center;
+}
+
+@media (max-width: 520px) {
+  .sleep-setting-row {
+    align-items: flex-start;
+  }
+
+  .sleep-setting-input {
+    min-width: 112px;
+    max-width: 44%;
+  }
+}

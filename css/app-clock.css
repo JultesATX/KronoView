@@ -1,0 +1,615 @@
+﻿/* =========================================================
+   KRONOVIEW · app-clock.css
+   ========================================================= */
+.clock-app-view {
+  --clock-app-background: #f2f2f7;
+  padding: 18px 28px 20px;
+  gap: 12px;
+  background: var(--clock-app-background);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: none;
+}
+
+body.theme-dark .clock-app-view {
+  --clock-app-background: #000000;
+  background: #000000;
+}
+
+body.theme-light .clock-app-view {
+  background: #f2f2f7;
+}
+
+.clock-app-view *,
+.clock-app-view *::before,
+.clock-app-view *::after {
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+
+.clock-app-topbar {
+  max-width: 820px;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.clock-app-title {
+  font-size: clamp(1.35rem, 2.6vw, 1.8rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.clock-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.clock-plus-btn {
+  font-size: 1.35rem;
+  font-weight: 500;
+  color: #ff9f0a;
+}
+
+.clock-app-body {
+  flex: 1;
+  max-width: 820px;
+  width: 100%;
+  margin: 0 auto;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 12px;
+}
+
+.clock-tab-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.clock-alarm-drawer,
+.clock-timer-drawer {
+  margin-bottom: 4px;
+}
+
+.clock-section-block {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.clock-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  padding: 2px 4px;
+}
+
+.clock-sleep-card {
+  padding: 16px 20px;
+  border-radius: 24px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.clock-sleep-left {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.clock-sleep-time {
+  font-size: 2.35rem;
+  font-weight: 300;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.clock-sleep-time small {
+  font-size: 1.15rem;
+  font-weight: 400;
+}
+
+.clock-sleep-sub {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.clock-change-pill {
+  border: 1px solid rgba(255, 159, 10, 0.35);
+  background: rgba(255, 255, 255, 0.12);
+  color: #ff9f0a;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  padding: 8px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 0.2s var(--ease-spring), background 0.2s ease;
+}
+
+.clock-change-pill:active {
+  transform: scale(0.95);
+}
+
+.alarms-list,
+.clock-alarms-list {
+  max-width: 760px;
+  width: 100%;
+  margin: 0 auto;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow: visible;
+}
+
+.alarm-item {
+  padding: 14px 18px;
+  border-radius: 20px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.alarm-item.is-off .alarm-time-big,
+.alarm-item.is-off .alarm-label-text {
+  color: var(--text-muted);
+}
+
+.alarm-time-big {
+  font-size: 1.75rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  transition: color 0.2s ease;
+}
+
+.alarm-meta {
+  display: flex;
+  flex-direction: column;
+}
+
+.alarm-label-text {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  transition: color 0.2s ease;
+}
+
+.alarm-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.alarm-item .ios-switch:checked {
+  background: #30d158;
+}
+
+.alarm-del-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 69, 58, 0.16);
+  color: #ff453a;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Cronómetro y temporizador */
+.stopwatch-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.stopwatch-mode-switch {
+  display: flex;
+  gap: 8px;
+}
+
+.glass-chip.is-accent {
+  background: rgba(255, 159, 10, 0.24);
+  border-color: rgba(255, 159, 10, 0.72);
+  color: #ffb340;
+}
+
+.sw-digital-face {
+  font-size: clamp(3.4rem, 11vw, 5.4rem);
+  font-weight: 200;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+  padding: 12px 0;
+}
+
+.sw-analog-face {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.sw-analog-readout {
+  font-size: 1.35rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-secondary);
+}
+
+.sw-controls-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: min(340px, 90%);
+  gap: 24px;
+}
+
+.sw-round-btn {
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s var(--ease-spring), opacity 0.2s ease;
+}
+
+.sw-round-btn:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.sw-round-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.sw-round-btn.is-secondary {
+  background: rgba(120, 120, 128, 0.34);
+  color: #ffffff;
+}
+
+.sw-round-btn.is-start {
+  background: rgba(48, 209, 88, 0.24);
+  border-color: rgba(48, 209, 88, 0.65);
+  color: #30d158;
+}
+
+.sw-round-btn.is-stop {
+  background: rgba(255, 69, 58, 0.24);
+  border-color: rgba(255, 69, 58, 0.65);
+  color: #ff453a;
+}
+
+.sw-laps-list {
+  width: 100%;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  border-radius: 22px;
+  overflow: hidden;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+}
+
+.sw-lap-row {
+  padding: 13px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-variant-numeric: tabular-nums;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.sw-lap-row:last-child {
+  border-bottom: none;
+}
+
+.sw-lap-row.is-fastest {
+  color: #30d158;
+  font-weight: 700;
+}
+
+.sw-lap-row.is-slowest {
+  color: #ff453a;
+  font-weight: 700;
+}
+
+.timer-center {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+}
+
+.timer-display {
+  font-size: clamp(4.5rem, 16vh, 8.5rem);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.preset-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.active-timers-list,
+.recent-timers-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.timer-card-row,
+.recent-timer-row {
+  padding: 14px 18px;
+  border-radius: 22px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.timer-row-time {
+  font-size: 2.3rem;
+  font-weight: 300;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.05;
+}
+
+.timer-row-label {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.timer-row-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.timer-circle-action {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.timer-circle-action.is-pause {
+  background: rgba(255, 159, 10, 0.24);
+  color: #ff9f0a;
+}
+
+.timer-circle-action.is-play {
+  background: rgba(48, 209, 88, 0.24);
+  color: #30d158;
+}
+
+.timer-circle-action.is-cancel {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--text-secondary);
+}
+
+/* Reloj Mundial y barra inferior */
+.world-city-picker {
+  padding: 14px;
+  border-radius: 22px;
+  background: var(--glass-bg-strong);
+  border: 1px solid var(--glass-border);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.world-city-picker input {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--glass-border);
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-primary);
+}
+
+.world-city-results {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-height: 140px;
+  overflow-y: auto;
+}
+
+.world-clock-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.world-clock-row {
+  padding: 16px 20px;
+  border-radius: 22px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.world-city-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.world-city-offset {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.world-city-name {
+  font-size: 1.35rem;
+  font-weight: 600;
+}
+
+.world-city-time {
+  font-size: 2.55rem;
+  font-weight: 300;
+  font-variant-numeric: tabular-nums;
+}
+
+.world-city-time small {
+  font-size: 1.15rem;
+}
+
+.clock-bottom-dock {
+  max-width: 620px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 6px;
+  border-radius: 999px;
+  background: var(--glass-bg-strong);
+  border: 1px solid var(--glass-border);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+}
+
+.clock-dock-item {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  padding: 8px 6px;
+  border-radius: 999px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s var(--ease-spring);
+}
+
+.clock-dock-item:active {
+  transform: scale(0.95);
+}
+
+.clock-dock-item.is-active {
+  background: rgba(255, 159, 10, 0.22);
+  color: #ff9f0a;
+}
+
+.clock-dock-ico {
+  font-size: 1.05rem;
+  line-height: 1.1;
+}
+
+.clock-toast {
+  position: fixed;
+  top: 22px;
+  left: 50%;
+  transform: translate3d(-50%, 0, 0);
+  z-index: 110;
+  padding: 11px 20px;
+  border-radius: 999px;
+  background: var(--glass-bg-strong);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(var(--lg-blur)) saturate(180%);
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(180%);
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+
+body.theme-dark .clock-app-view .clock-sleep-card,
+body.theme-dark .clock-app-view .alarm-item,
+body.theme-dark .clock-app-view .sw-laps-list,
+body.theme-dark .clock-app-view .timer-card-row,
+body.theme-dark .clock-app-view .recent-timer-row,
+body.theme-dark .clock-app-view .world-clock-row,
+body.theme-dark .clock-app-view .world-city-picker,
+body.theme-dark .clock-app-view .clock-bottom-dock,
+body.theme-dark .clock-app-view .glass-circle-btn,
+body.theme-dark .clock-app-view .glass-chip {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+}
+
+body.theme-dark .clock-app-view .sw-lap-row,
+body.theme-dark .clock-app-view .alarms-list .alarm-item {
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+body.theme-dark .clock-app-view .clock-change-pill,
+body.theme-dark .clock-app-view .timer-circle-action.is-cancel {
+  background: var(--glass-bg-strong);
+}
+
+body.theme-dark .clock-app-view .clock-change-pill {
+  border: 1px solid rgba(255, 159, 10, 0.35);
+}
+
+body.theme-light .clock-app-view .clock-sleep-card,
+body.theme-light .clock-app-view .alarm-item,
+body.theme-light .clock-app-view .sw-laps-list,
+body.theme-light .clock-app-view .timer-card-row,
+body.theme-light .clock-app-view .recent-timer-row,
+body.theme-light .clock-app-view .world-clock-row,
+body.theme-light .clock-app-view .world-city-picker,
+body.theme-light .clock-app-view .clock-bottom-dock,
+body.theme-light .clock-app-view .glass-circle-btn,
+body.theme-light .clock-app-view .glass-chip {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+}
+
+body.theme-light .clock-app-view .sw-lap-row {
+  border-bottom-color: rgba(15, 23, 42, 0.08);
+}
+
+body.theme-light .clock-app-view .clock-change-pill {
+  background: var(--glass-bg-strong);
+  border: 1px solid rgba(255, 149, 0, 0.35);
+}
+
+body.theme-light .clock-app-view .timer-circle-action.is-cancel {
+  background: var(--glass-bg-strong);
+  color: var(--text-primary);
+}
+
+body.theme-light .clock-app-view .sw-round-btn {
+  border-color: rgba(15, 23, 42, 0.14);
+}
+
+body.theme-light .clock-app-view .sw-round-btn.is-secondary {
+  background: var(--glass-bg-strong);
+  color: var(--text-primary);
+}
