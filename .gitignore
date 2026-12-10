@@ -1,0 +1,41 @@
+# --- macOS ---
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# --- Android Studio / Gradle ---
+*.iml
+.gradle/
+/local.properties
+/.idea/
+.navigation/
+captures/
+.externalNativeBuild/
+.cxx/
+**/build/
+**/release/
+*.apk
+*.aab
+*.ap_
+*.dex
+
+# --- Keystores y firmas locales (NUNCA subir) ---
+*.jks
+*.keystore
+keystore.properties
+
+# --- Configuraciones y secretos locales ---
+.env
+.env.local
+secrets.js
+ha-config.local.js
+google-services.json
+
+# --- Editores y temporales ---
+.vscode/
+*.swp
+*.bak
+*~
